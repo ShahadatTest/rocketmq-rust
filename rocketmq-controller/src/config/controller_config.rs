@@ -106,9 +106,11 @@ pub struct ControllerConfig {
     /// Default: 5000 (5 seconds)
     pub scan_not_active_broker_interval: u64,
 
-    /// Number of threads to handle broker or operation requests (like REGISTER_BROKER)
+    /// Stores the request-thread count for Controller configuration compatibility.
     ///
-    /// Default: 16
+    /// The value defaults to 16 and must be positive. The standalone Rust
+    /// Controller uses its runtime profile to size workers independently of
+    /// this setting.
     pub controller_thread_pool_nums: usize,
 
     /// Capacity of queue to hold client requests
@@ -405,7 +407,7 @@ impl ControllerConfig {
         self
     }
 
-    /// Set controller thread pool size
+    /// Sets the stored request-thread count in the Controller configuration.
     pub fn with_controller_thread_pool_nums(mut self, nums: usize) -> Self {
         self.controller_thread_pool_nums = nums;
         self
