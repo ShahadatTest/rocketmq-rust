@@ -181,7 +181,11 @@ impl ProxyDrainController {
         Ok(())
     }
 
-    /// Cancels a timed-out drain and atomically restores admission/readiness.
+    /// Cancels a matching operation at any point in the `Draining` or `Drained`
+    /// phase and restores readiness and admission.
+    ///
+    /// If the controller is already accepting requests with no active operation,
+    /// a valid operation ID succeeds without changing state.
     pub fn cancel(&self, operation_id: &str) -> Result<(), ProxyDrainError> {
         let operation_id = validate_operation_id(operation_id)?;
         let mut state = self.lock_state();
